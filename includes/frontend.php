@@ -270,8 +270,7 @@ function donnma_form_build_text( $form, $values, $page_url ) {
 	$lines[] = 'フォーム: ' . $form['title'];
 	$lines[] = '送信元ページ: ' . $page_url;
 	$lines[] = '日時: ' . wp_date( 'Y-m-d H:i:s' );
-	$lines[] = 'IP: ' . donnma_form_client_ip();
-	$lines[] = 'ブラウザ: ' . donnma_form_user_agent();
+	// IP・ブラウザはメールに入れない（受信一覧の画面と CSV で見られる）
 	return implode( "\n", $lines );
 }
 
